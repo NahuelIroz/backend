@@ -37,3 +37,13 @@ def test_is_strong_true_cuando_no_hay_errores():
 
 def test_is_strong_false_cuando_hay_errores():
     assert is_strong("corta") is False
+
+
+def test_validate_password_vacia_reporta_los_tres_errores():
+    errores = validate_password("")
+    assert len(errores) == 3
+
+
+def test_validate_password_solo_numeros_reporta_mayuscula():
+    errores = validate_password("12345678")
+    assert any("mayúscula" in e for e in errores)
